@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE NEXUS CHRONICLE - COMPONENTS STYLING
+   THE NEXUS CHRONICLE - COMPONENTS STYLING (BLACK & WHITE MONOCHROME)
    ========================================================================== */
 
 /* 1. TOP UTILITY BAR & TICKER */
@@ -39,6 +39,7 @@
   background: var(--bg-tertiary);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
 }
 
 .market-ticker {
@@ -53,26 +54,27 @@
   align-items: center;
 }
 
-.market-positive { color: var(--accent-green); }
-.market-negative { color: var(--accent-primary); }
+.market-positive { color: var(--text-primary); font-weight: 700; }
+.market-negative { color: var(--text-muted); }
 
 /* BREAKING TICKER MARQUEE */
 .ticker-bar {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   height: 38px;
   overflow: hidden;
   position: relative;
-  box-shadow: var(--shadow-sm);
 }
 
 .ticker-label {
-  background: #b91c1c;
-  font-weight: 800;
+  background: var(--text-primary);
+  color: var(--text-contrast);
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   padding: 0 1.25rem;
   height: 100%;
   display: flex;
@@ -86,7 +88,7 @@
 .ticker-pulse {
   width: 8px;
   height: 8px;
-  background: #ffffff;
+  background: var(--text-contrast);
   border-radius: 50%;
   animation: pulseGlow 1.2s infinite;
 }
@@ -121,8 +123,8 @@
 /* 2. MAIN EDITORIAL HEADER */
 .main-header {
   background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -145,12 +147,10 @@
 
 .brand-title {
   font-family: var(--font-heading);
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   font-weight: 900;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
   line-height: 1;
 }
 
@@ -188,8 +188,8 @@
 
 .search-input:focus {
   width: 280px;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--border-hover);
 }
 
 .search-icon {
@@ -215,9 +215,9 @@
 }
 
 .icon-btn:hover {
-  background: var(--bg-tertiary);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--text-contrast);
   transform: translateY(-2px);
 }
 
@@ -225,10 +225,10 @@
   position: absolute;
   top: -4px;
   right: -4px;
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-contrast);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 800;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -261,18 +261,20 @@
   color: var(--text-secondary);
   border-radius: var(--radius-full);
   white-space: nowrap;
+  border: 1px solid transparent;
   transition: all var(--transition-fast);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: var(--bg-tertiary);
+  border-color: var(--border-color);
 }
 
 .nav-link.active {
-  color: #ffffff;
-  background: var(--accent-primary);
-  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+  color: var(--text-contrast);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* 4. HERO FEATURED SECTION */
@@ -309,6 +311,12 @@
   width: 100%;
   height: 380px;
   overflow: hidden;
+  filter: grayscale(20%);
+  transition: filter var(--transition-normal);
+}
+
+.hero-main:hover .hero-image-wrapper {
+  filter: grayscale(0%);
 }
 
 .hero-image {
@@ -323,10 +331,10 @@
 }
 
 .badge-tag {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-contrast);
   font-size: 0.725rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 0.3rem 0.75rem;
@@ -378,10 +386,10 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-contrast);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -403,7 +411,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid var(--accent-primary);
+  border-bottom: 2px solid var(--text-primary);
   padding-bottom: 0.6rem;
   margin-bottom: 0.5rem;
 }
@@ -443,7 +451,7 @@
   font-family: var(--font-heading);
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--accent-primary);
+  color: var(--text-primary);
   line-height: 1;
   min-width: 24px;
 }
@@ -459,10 +467,6 @@
   font-weight: 700;
   line-height: 1.35;
   color: var(--text-primary);
-}
-
-.trending-item:hover .trending-headline {
-  color: var(--accent-primary);
 }
 
 /* 5. NEWS ARTICLES GRID & CARDS */
@@ -507,6 +511,12 @@
   width: 100%;
   height: 200px;
   overflow: hidden;
+  filter: grayscale(15%);
+  transition: filter var(--transition-normal);
+}
+
+.article-card:hover .card-img-wrapper {
+  filter: grayscale(0%);
 }
 
 .card-img {
@@ -524,10 +534,9 @@
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
+  background: var(--bg-modal);
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--border-color);
   font-size: 0.675rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -539,10 +548,9 @@
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
+  background: var(--bg-modal);
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--border-color);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -553,9 +561,9 @@
 }
 
 .card-bookmark-btn.active, .card-bookmark-btn:hover {
-  background: var(--accent-primary);
-  color: #ffffff;
-  border-color: var(--accent-primary);
+  background: var(--text-primary);
+  color: var(--text-contrast);
+  border-color: var(--text-primary);
 }
 
 .card-body {
@@ -571,10 +579,6 @@
   font-size: 1.15rem;
   line-height: 1.35;
   transition: color var(--transition-fast);
-}
-
-.article-card:hover .card-title {
-  color: var(--accent-primary);
 }
 
 .card-summary {
@@ -594,8 +598,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -634,7 +638,7 @@
   position: sticky;
   top: 0;
   background: var(--bg-glass);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   padding: 1rem 1.5rem;
   display: flex;
@@ -649,13 +653,13 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-color);
 }
 
 .reader-progress-bar {
   height: 100%;
   width: 0%;
-  background: var(--accent-primary);
+  background: var(--text-primary);
   transition: width 0.1s ease-out;
 }
 
@@ -718,7 +722,7 @@
 }
 
 .article-quote {
-  border-left: 4px solid var(--accent-primary);
+  border-left: 4px solid var(--text-primary);
   padding: 1rem 1.5rem;
   margin: 1.75rem 0;
   background: var(--bg-tertiary);
@@ -757,7 +761,7 @@
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 800;
-  color: var(--accent-primary);
+  color: var(--text-primary);
 }
 
 .stat-label {
@@ -780,8 +784,8 @@
 }
 
 .audio-play-btn {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-contrast);
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -814,7 +818,7 @@
   right: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(6px);
   z-index: 900;
   opacity: 0;
@@ -897,7 +901,7 @@
 
 /* 8. NEWSLETTER & FOOTER */
 .newsletter-banner {
-  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 3rem 2rem;
@@ -937,11 +941,11 @@
 }
 
 .btn-primary {
-  background: var(--accent-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--text-contrast);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-full);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.875rem;
   transition: all var(--transition-fast);
   white-space: nowrap;
@@ -949,7 +953,7 @@
 
 .btn-primary:hover {
   background: var(--accent-primary-hover);
-  box-shadow: 0 4px 16px rgba(230, 57, 70, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 /* FOOTER */
@@ -1005,9 +1009,8 @@
 }
 
 .toast {
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--accent-primary);
+  background: var(--bg-modal);
+  border: 1px solid var(--text-primary);
   color: var(--text-primary);
   padding: 0.85rem 1.25rem;
   border-radius: var(--radius-md);

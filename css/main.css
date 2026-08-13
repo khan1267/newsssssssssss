@@ -1,37 +1,37 @@
 /* ==========================================================================
-   THE NEXUS CHRONICLE - MAIN CSS DESIGN SYSTEM & THEMING
+   THE NEXUS CHRONICLE - MONOCHROME BLACK & WHITE DESIGN SYSTEM
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Color Palette - Dark Mode (Default) */
-  --bg-primary: #0b0f19;
-  --bg-secondary: #131a2a;
-  --bg-tertiary: #1b2438;
-  --bg-card: rgba(19, 26, 42, 0.75);
-  --bg-glass: rgba(15, 23, 42, 0.85);
-  --bg-modal: rgba(11, 15, 25, 0.95);
+  /* Color Palette - Dark Mode (Default Black & White) */
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-tertiary: #18181b;
+  --bg-card: #121212;
+  --bg-glass: rgba(0, 0, 0, 0.92);
+  --bg-modal: #080808;
   
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(230, 57, 70, 0.4);
-  --border-glow: rgba(79, 70, 229, 0.3);
+  --border-color: rgba(255, 255, 255, 0.18);
+  --border-hover: #ffffff;
+  --border-glow: rgba(255, 255, 255, 0.3);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-contrast: #0f172a;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-contrast: #000000;
 
-  --accent-primary: #e63946;    /* Editorial Crimson Red */
-  --accent-primary-hover: #ff4d5a;
-  --accent-secondary: #4f46e5;  /* Electric Indigo */
-  --accent-amber: #f59e0b;      /* Breaking Amber */
-  --accent-green: #10b981;      /* Stock Positive */
+  --accent-primary: #ffffff;    /* High Contrast Stark White */
+  --accent-primary-hover: #e4e4e7;
+  --accent-secondary: #27272a;  /* Dark Slate Charcoal */
+  --accent-amber: #e4e4e7;
+  --accent-green: #ffffff;
   
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 25px rgba(230, 57, 70, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.95);
+  --shadow-glow: 0 0 25px rgba(255, 255, 255, 0.15);
 
   /* Typography */
   --font-heading: 'Playfair Display', Georgia, serif;
@@ -48,34 +48,40 @@
 
   /* Layout */
   --max-width: 1320px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
 }
 
-/* Light Theme Variables */
+/* Light Theme Variables (Stark White & Black) */
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --bg-glass: rgba(255, 255, 255, 0.85);
-  --bg-modal: rgba(248, 250, 252, 0.95);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f5;
+  --bg-tertiary: #e4e4e7;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-modal: #ffffff;
 
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(230, 57, 70, 0.5);
-  --border-glow: rgba(79, 70, 229, 0.2);
+  --border-color: rgba(0, 0, 0, 0.18);
+  --border-hover: #000000;
+  --border-glow: rgba(0, 0, 0, 0.25);
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-primary: #000000;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
   --text-contrast: #ffffff;
 
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 20px rgba(230, 57, 70, 0.15);
+  --accent-primary: #000000;    /* High Contrast Pitch Black */
+  --accent-primary-hover: #27272a;
+  --accent-secondary: #e4e4e7;  /* Light Gray */
+  --accent-amber: #18181b;
+  --accent-green: #000000;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.15);
 }
 
 /* Base Resets */
@@ -115,7 +121,7 @@ body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: var(--text-primary);
 }
 
 /* Container */
