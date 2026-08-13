@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nexus Chronicle | Independent Global Journalism & Tech Insights</title>
+  <meta name="description" content="The Nexus Chronicle provides real-time coverage on breakthrough science, quantum tech, global economy, world diplomacy, culture, and athletics.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-info">
+        <div class="top-date">📅 <span id="topBarDate">Thursday, August 13, 2026</span></div>
+        <div class="weather-widget">
+          <span>🌤️ Geneva 24°C</span>
+          <span style="color:var(--text-muted);">|</span>
+          <span>☀️ Tokyo 28°C</span>
+        </div>
+      </div>
+      <div class="market-ticker" id="marketTickerContainer">
+        <!-- Market items populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-label">
+      <span class="ticker-pulse"></span>
+      <span>Breaking</span>
+    </div>
+    <div class="ticker-content">
+      <div class="ticker-track" id="breakingTickerTrack">
+        <!-- Marquee items populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN EDITORIAL HEADER -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="brand-logo" onclick="resetFilters()" style="cursor: pointer;">
+        <h1 class="brand-title">THE NEXUS CHRONICLE</h1>
+        <div class="brand-tagline">Veritas &bull; Innovation &bull; World Intelligence</div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Live Search -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search news, topics, tech..." aria-label="Search news articles">
+        </div>
+
+        <!-- Font Resizer -->
+        <button class="icon-btn" onclick="adjustFontSize(-0.05)" title="Decrease font size">A-</button>
+        <button class="icon-btn" onclick="adjustFontSize(0.05)" title="Increase font size">A+</button>
+
+        <!-- Bookmarks Drawer Toggle -->
+        <button class="icon-btn" onclick="openBookmarksDrawer()" title="View Saved Articles">
+          🔖
+          <span class="badge-count bookmark-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Theme">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY NAVIGATION TABS -->
+  <nav class="category-nav">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#" class="nav-link active" data-category="all" onclick="selectCategory('all', this); return false;">All News</a></li>
+        <li><a href="#" class="nav-link" data-category="technology" onclick="selectCategory('technology', this); return false;">Tech & AI</a></li>
+        <li><a href="#" class="nav-link" data-category="world" onclick="selectCategory('world', this); return false;">World News</a></li>
+        <li><a href="#" class="nav-link" data-category="science" onclick="selectCategory('science', this); return false;">Space & Science</a></li>
+        <li><a href="#" class="nav-link" data-category="business" onclick="selectCategory('business', this); return false;">Business</a></li>
+        <li><a href="#" class="nav-link" data-category="culture" onclick="selectCategory('culture', this); return false;">Culture & Art</a></li>
+        <li><a href="#" class="nav-link" data-category="sports" onclick="selectCategory('sports', this); return false;">Sports</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="container">
+
+    <!-- HERO FEATURED & TRENDING SECTION -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <!-- Hero Spotlight Card -->
+        <div class="hero-main" id="heroMainContainer">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Trending Sidebar -->
+        <aside class="trending-sidebar">
+          <div class="section-header">
+            <h2 class="section-title">Trending Stories</h2>
+            <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">LIVE METRICS</span>
+          </div>
+          <div class="trending-list" id="trendingListContainer">
+            <!-- Populated via JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ARTICLES GRID SECTION -->
+    <section class="main-news-section">
+      <div class="grid-filter-header">
+        <div class="section-header" style="margin-bottom:0; border-bottom:none;">
+          <h2 class="section-title">Latest Dispatch</h2>
+        </div>
+        <div id="resultsCountLabel" style="font-size:0.875rem; color:var(--text-secondary); font-weight:600;">
+          Showing all articles
+        </div>
+      </div>
+
+      <div class="articles-grid" id="articlesGridContainer">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- NEWSLETTER BANNER -->
+    <section class="newsletter-banner">
+      <h2 class="newsletter-title">Stay Ahead of Global Trends</h2>
+      <p class="newsletter-desc">Subscribe to The Nexus Briefing for curated morning briefings on technological breakthroughs, international policy, and market intelligence.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="newsletterEmailInput" class="newsletter-input" placeholder="Enter your business email address..." required>
+        <button type="submit" class="btn-primary">Subscribe Free</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="font-family:var(--font-heading); color:var(--text-primary); margin-bottom:0.75rem; font-size:1.4rem;">THE NEXUS CHRONICLE</h3>
+          <p style="font-size:0.875rem; margin-bottom:1rem; max-width:340px;">Delivering independent, high-integrity journalism, scientific analysis, and global news coverage since 2026.</p>
+          <div style="font-size:0.8rem; color:var(--text-muted);">© 2026 The Nexus Publishing Group Inc. All rights reserved.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="selectCategory('technology', null); return false;">Tech & Artificial Intelligence</a></li>
+            <li><a href="#" onclick="selectCategory('world', null); return false;">International Relations</a></li>
+            <li><a href="#" onclick="selectCategory('science', null); return false;">Space & Quantum Physics</a></li>
+            <li><a href="#" onclick="selectCategory('business', null); return false;">Markets & Global Finance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Publication</h4>
+          <ul class="footer-links">
+            <li><a href="#">Editorial Standards</a></li>
+            <li><a href="#">Ethics & Transparency</a></li>
+            <li><a href="#">Careers & Fellowships</a></li>
+            <li><a href="#">Press Releases</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#">RSS Feed Simulation</a></li>
+            <li><a href="#">Daily Podcast Briefing</a></li>
+            <li><a href="#">Contact News Desk</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>Designed with high-density editorial grid & dark glassmorphism</div>
+        <div>Built for maximum performance, offline support, and accessibility</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ARTICLE READER MODAL OVERLAY -->
+  <div class="modal-overlay" id="articleModalOverlay">
+    <div class="modal-window" id="modalWindowContainer">
+      <div class="modal-header-sticky">
+        <div style="font-weight:700; font-family:var(--font-heading); font-size:1.1rem;">NEXUS READER</div>
+        <div class="modal-actions">
+          <button class="icon-btn" id="modalStarBtn" style="width:auto; padding:0 0.85rem; border-radius:var(--radius-full); font-size:0.8rem; font-weight:700;">
+            ☆ Save
+          </button>
+          <button class="icon-btn" onclick="ModalReader.shareArticle()" title="Share Article">🔗</button>
+          <button class="icon-btn" onclick="ModalReader.closeModal()" title="Close Reader">✕</button>
+        </div>
+        <div class="reader-progress-container">
+          <div class="reader-progress-bar" id="readerProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="modal-content-body" id="modalArticleContent">
+        <!-- Article body populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKMARKS SLIDE-OUT DRAWER -->
+  <div class="drawer-overlay" id="bookmarksDrawerOverlay" onclick="closeBookmarksDrawer()">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <h3 style="font-size:1.1rem; font-family:var(--font-heading);">Saved Articles</h3>
+        <button class="icon-btn" onclick="closeBookmarksDrawer()">✕</button>
+      </div>
+      <div class="drawer-body" id="bookmarksListContainer">
+        <!-- Bookmarked items populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Files -->
+  <script src="js/newsData.js"></script>
+  <script src="js/bookmarkManager.js"></script>
+  <script src="js/modalReader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
